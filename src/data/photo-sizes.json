@@ -1,0 +1,310 @@
+{
+ "01-desayuno-01": {
+  "w": 1200,
+  "h": 1600
+ },
+ "01-desayuno-02": {
+  "w": 1200,
+  "h": 1600
+ },
+ "01-desayuno-03": {
+  "w": 1200,
+  "h": 1600
+ },
+ "01-desayuno-04": {
+  "w": 1200,
+  "h": 1600
+ },
+ "01-desayuno-05": {
+  "w": 1200,
+  "h": 1600
+ },
+ "01-desayuno-06": {
+  "w": 1200,
+  "h": 1600
+ },
+ "01-desayuno-07": {
+  "w": 1200,
+  "h": 1600
+ },
+ "01-desayuno-08": {
+  "w": 1200,
+  "h": 1600
+ },
+ "01-desayuno-09": {
+  "w": 1200,
+  "h": 1600
+ },
+ "01-desayuno-10": {
+  "w": 1200,
+  "h": 1600
+ },
+ "02-exteriores-01": {
+  "w": 1200,
+  "h": 1600
+ },
+ "02-exteriores-02": {
+  "w": 1200,
+  "h": 1600
+ },
+ "02-exteriores-03": {
+  "w": 1200,
+  "h": 1600
+ },
+ "02-exteriores-04": {
+  "w": 1200,
+  "h": 1600
+ },
+ "03-brea-cocina-01": {
+  "w": 1600,
+  "h": 1066
+ },
+ "03-brea-cocina-02": {
+  "w": 1066,
+  "h": 1600
+ },
+ "03-brea-cocina-03": {
+  "w": 1200,
+  "h": 1600
+ },
+ "03-brea-cocina-04": {
+  "w": 1600,
+  "h": 1200
+ },
+ "03-brea-cocina-05": {
+  "w": 1200,
+  "h": 1600
+ },
+ "04-estancia-chimpa-01": {
+  "w": 1200,
+  "h": 1600
+ },
+ "04-estancia-chimpa-02": {
+  "w": 1200,
+  "h": 1600
+ },
+ "04-estancia-chimpa-03": {
+  "w": 1200,
+  "h": 1600
+ },
+ "04-estancia-chimpa-04": {
+  "w": 1200,
+  "h": 1600
+ },
+ "04-estancia-chimpa-05": {
+  "w": 1560,
+  "h": 1600
+ },
+ "04-estancia-chimpa-06": {
+  "w": 1200,
+  "h": 1600
+ },
+ "04-estancia-chimpa-07": {
+  "w": 1600,
+  "h": 1596
+ },
+ "04-estancia-chimpa-08": {
+  "w": 1200,
+  "h": 1600
+ },
+ "04-estancia-chimpa-09": {
+  "w": 1200,
+  "h": 1600
+ },
+ "04-estancia-chimpa-10": {
+  "w": 360,
+  "h": 636
+ },
+ "05-bodega-tierra-colorada-01": {
+  "w": 1600,
+  "h": 1066
+ },
+ "05-bodega-tierra-colorada-02": {
+  "w": 1600,
+  "h": 1066
+ },
+ "05-bodega-tierra-colorada-03": {
+  "w": 1600,
+  "h": 1066
+ },
+ "05-bodega-tierra-colorada-04": {
+  "w": 1600,
+  "h": 1066
+ },
+ "05-bodega-tierra-colorada-05": {
+  "w": 1600,
+  "h": 1066
+ },
+ "05-bodega-tierra-colorada-06": {
+  "w": 1600,
+  "h": 1066
+ },
+ "05-bodega-tierra-colorada-07": {
+  "w": 1600,
+  "h": 1066
+ },
+ "06-la-cortada-01": {
+  "w": 960,
+  "h": 1280
+ },
+ "06-la-cortada-02": {
+  "w": 960,
+  "h": 1280
+ },
+ "06-la-cortada-03": {
+  "w": 960,
+  "h": 1280
+ },
+ "06-la-cortada-04": {
+  "w": 960,
+  "h": 1280
+ },
+ "07-las-canitas-01": {
+  "w": 1504,
+  "h": 1600
+ },
+ "07-las-canitas-02": {
+  "w": 1200,
+  "h": 1600
+ },
+ "07-las-canitas-03": {
+  "w": 1200,
+  "h": 1600
+ },
+ "07-las-canitas-04": {
+  "w": 1200,
+  "h": 1600
+ },
+ "08-los-frutales-01": {
+  "w": 1200,
+  "h": 1600
+ },
+ "08-los-frutales-02": {
+  "w": 1054,
+  "h": 1600
+ },
+ "08-los-frutales-03": {
+  "w": 1200,
+  "h": 1600
+ },
+ "08-los-frutales-04": {
+  "w": 1200,
+  "h": 1600
+ },
+ "09-la-esperanza-01": {
+  "w": 960,
+  "h": 1280
+ },
+ "09-la-esperanza-02": {
+  "w": 960,
+  "h": 1280
+ },
+ "09-la-esperanza-03": {
+  "w": 960,
+  "h": 1280
+ },
+ "10-el-martillo-01": {
+  "w": 960,
+  "h": 1280
+ },
+ "10-el-martillo-02": {
+  "w": 960,
+  "h": 1280
+ },
+ "10-el-martillo-03": {
+  "w": 994,
+  "h": 1280
+ },
+ "10-el-martillo-04": {
+  "w": 960,
+  "h": 1280
+ },
+ "11-entorno-01": {
+  "w": 1200,
+  "h": 1600
+ },
+ "11-entorno-02": {
+  "w": 1200,
+  "h": 1600
+ },
+ "11-entorno-03": {
+  "w": 1200,
+  "h": 1600
+ },
+ "11-entorno-04": {
+  "w": 1200,
+  "h": 1600
+ },
+ "11-entorno-05": {
+  "w": 1600,
+  "h": 852
+ },
+ "11-entorno-06": {
+  "w": 1200,
+  "h": 1600
+ },
+ "11-entorno-07": {
+  "w": 1548,
+  "h": 1600
+ },
+ "11-entorno-08": {
+  "w": 1200,
+  "h": 1392
+ },
+ "11-entorno-09": {
+  "w": 1200,
+  "h": 1600
+ },
+ "11-entorno-10": {
+  "w": 464,
+  "h": 832
+ },
+ "maps-1": {
+  "w": 1024,
+  "h": 768
+ },
+ "maps-2": {
+  "w": 1350,
+  "h": 1800
+ },
+ "maps-bano-hermoso": {
+  "w": 768,
+  "h": 1024
+ },
+ "maps-caballo-blanco": {
+  "w": 1192,
+  "h": 1800
+ },
+ "maps-caballos-2": {
+  "w": 720,
+  "h": 900
+ },
+ "maps-cielo-wow": {
+  "w": 990,
+  "h": 1024
+ },
+ "maps-copa": {
+  "w": 720,
+  "h": 720
+ },
+ "maps-el-complejo-atardecer-o-amanecer": {
+  "w": 768,
+  "h": 1024
+ },
+ "maps-elanio-comun-elanus-leucurus": {
+  "w": 480,
+  "h": 640
+ },
+ "maps-foto-de-un-barril-en-la-bodega-vino": {
+  "w": 720,
+  "h": 720
+ },
+ "maps-foto-wow-en-la-pileta": {
+  "w": 943,
+  "h": 943
+ },
+ "maps-llama-en-el-complejo": {
+  "w": 1170,
+  "h": 759
+ }
+}
