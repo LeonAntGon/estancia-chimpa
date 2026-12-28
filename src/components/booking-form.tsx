@@ -211,7 +211,7 @@ export function BookingForm({ rooms: initialRooms, initial }: { rooms: LiveRoom[
             </label>
           ))}
         </div>
-        <p className="hint">{room.type}. Hasta {room.capacity} personas.</p>
+        <p className="hint">Hasta {room.capacity} personas.</p>
       </fieldset>
 
       {connected && failed && <p className="note">No pudimos cargar el calendario de esta habitación. Elegí fechas igual y consultanos por WhatsApp.</p>}

@@ -14,9 +14,9 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const room = rooms.find((r) => r.slug === slug);
+  const room = (await getRooms()).find((r) => r.slug === slug);
   if (!room) return {};
-  const description = `${room.type} en Estancia Chimpa, Cafayate. ${room.summary}`;
+  const description = `${room.name}, en Estancia Chimpa, Cafayate. ${room.description}`;
   return {
     title: room.name,
     description,
@@ -35,12 +35,6 @@ export default async function RoomPage({ params }: Props) {
       <section className="section wrap" aria-labelledby="nombre" style={{ paddingTop: 32 }}>
         <Link className="crumb" href="/#habitaciones"><ArrowLeft width={18} height={18} /> Todas las habitaciones</Link>
         <RoomDetail rooms={all} slug={slug} />
-        <h2 style={{ marginTop: 56, fontSize: "1.6rem" }}>Otras habitaciones</h2>
-        <ul className="others">
-          {all.filter((r) => r.slug !== slug).map((r) => (
-            <li key={r.slug}><Link className="btn btn-line" href={`/habitaciones/${r.slug}`}>{r.name}</Link></li>
-          ))}
-        </ul>
       </section>
       <section id="reservar" className="section adobe" aria-label="Consultar disponibilidad">
         <div className="wrap" style={{ maxWidth: 680 }}>

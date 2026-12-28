@@ -157,6 +157,10 @@ blockquote.wine-quote { font-family: var(--font-italic), serif; font-style: ital
 /* Página de habitación */
 .crumb { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; margin-bottom: 8px; }
 .room-head p { font-size: 1.25rem; color: var(--muted); margin-top: 8px; }
+.room-text { white-space: pre-line; }
+.room-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.room-amenities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.room-amenities li { padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: .9375rem; }
 .others { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 
 .footer { background: var(--ink); color: var(--cal); padding-block: 64px; }

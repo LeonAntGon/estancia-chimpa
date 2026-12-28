@@ -6,7 +6,10 @@ const PUBLIC_SLUG = process.env.NEXT_PUBLIC_ZENTT_PUBLIC_SLUG || "estanciachimpa
 export type ZenttCabana = {
   slug: string;
   nombre: string;
+  descripcion?: string | null;
   capacidad: number;
+  /** Códigos del catálogo de Zentt (ver src/data/amenities.ts). */
+  amenities?: string[] | null;
   /** Número que el dueño configura en el panel de Zentt. */
   telefono_whatsapp?: string | null;
   imagenes: { id: number; imagen: string; es_portada: boolean }[];

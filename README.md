@@ -41,7 +41,7 @@ Mismo contrato que La Norita y Luz de Cielo (`src/lib/zentt.ts`). El navegador h
 
 | Qué | Endpoint |
 |---|---|
-| Fotos, capacidad y WhatsApp de cada habitación | `GET /public/estanciachimpa/` |
+| Nombre, descripción, capacidad, comodidades, fotos y WhatsApp de cada habitación | `GET /public/estanciachimpa/` |
 | Noches ocupadas (reservas confirmadas, Airbnb y Booking) | `GET /public/estanciachimpa/cabana/<slug>/fechas_ocupadas/` |
 | Solicitud de reserva (entra como pendiente) | `POST /public/estanciachimpa/cabana/<slug>/reservas/` |
 
@@ -52,4 +52,7 @@ Para activarlo:
 2. Agregar la URL de la web (sin barra final) a `CORS_ALLOWED_ORIGINS` en Render.
 
 La web detecta la cuenta sola, sin volver a desplegar. Si Zentt no responde o falta alguno de los dos pasos, el formulario
-sigue funcionando por WhatsApp. Las fotos subidas en el panel reemplazan a las del código.
+sigue funcionando por WhatsApp. Lo que se edita en el panel reemplaza a lo del código
+(`src/data/rooms.ts` y `public/img` quedan de respaldo). Una habitación nueva necesita además su entrada en `src/data/rooms.ts`.
+
+Las fotos iniciales se cargaron con `seed_estancia_chimpa --images-dir <esta carpeta>/public/img`.
