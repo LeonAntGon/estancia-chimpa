@@ -3,7 +3,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { contactHref, site } from "@/data/site";
 import { addDays, formatDate, nightsBetween, plural, todayIso } from "@/lib/dates";
-import type { LiveRoom } from "@/lib/rooms-server";
+import type { LiveRoom } from "@/lib/rooms";
+import { useLiveRooms } from "@/lib/use-live-rooms";
 import { createReserva, getNochesOcupadas, ZenttError } from "@/lib/zentt";
 import { RangeCalendar } from "./calendar";
 import { Minus, Plus } from "./icons";
@@ -45,7 +46,8 @@ function Counter({ label, hint, value, min, max, onChange }: {
  * Si la habitación existe en Zentt muestra su calendario real y envía la solicitud al sistema;
  * si no, arma el mensaje para WhatsApp.
  */
-export function BookingForm({ rooms, initial }: { rooms: LiveRoom[]; initial?: string }) {
+export function BookingForm({ rooms: initialRooms, initial }: { rooms: LiveRoom[]; initial?: string }) {
+  const rooms = useLiveRooms(initialRooms);
   const uid = useId();
   const id = (n: string) => `${uid}-${n}`;
   const formRef = useRef<HTMLFormElement>(null);
@@ -184,7 +186,9 @@ export function BookingForm({ rooms, initial }: { rooms: LiveRoom[]; initial?: s
         setSubmitError(
           err instanceof ZenttError && err.status === 409
             ? "Esas fechas ya no están disponibles. Elegí otras noches."
-            : "No pudimos enviar la solicitud. Probá de nuevo o consultanos por WhatsApp.",
+            : err instanceof ZenttError && err.status === 400
+              ? err.message
+              : "No pudimos enviar la solicitud. Probá de nuevo o consultanos por WhatsApp.",
         );
         if (err instanceof ZenttError && err.status === 409) getNochesOcupadas(slug).then(setBlocked, () => {});
       } finally {
@@ -212,7 +216,7 @@ export function BookingForm({ rooms, initial }: { rooms: LiveRoom[]; initial?: s
 
       {connected && failed && <p className="note">No pudimos cargar el calendario de esta habitación. Elegí fechas igual y consultanos por WhatsApp.</p>}
       {live ? (
-        <div>
+        <div data-field="fechas" tabIndex={-1}>
           {blocked === null ? (
             <p className="note" role="status">Cargando el calendario…</p>
           ) : null}
@@ -247,7 +251,7 @@ export function BookingForm({ rooms, initial }: { rooms: LiveRoom[]; initial?: s
 
       <div className="field">
         <label htmlFor={id("nombre")}>Nombre y apellido</label>
-        <input id={id("nombre")} data-field="nombre" name="nombre" type="text" autoComplete="name" placeholder="Ej. María Pérez…" required value={nombre} onChange={(e) => setNombre(e.target.value)} aria-invalid={Boolean(errors.nombre)} aria-describedby={errors.nombre ? id("e-nombre") : undefined} />
+        <input id={id("nombre")} data-field="nombre" name="nombre" type="text" autoComplete="name" maxLength={100} placeholder="Ej. María Pérez…" required value={nombre} onChange={(e) => setNombre(e.target.value)} aria-invalid={Boolean(errors.nombre)} aria-describedby={errors.nombre ? id("e-nombre") : undefined} />
         {errors.nombre && <p className="err" id={id("e-nombre")}>{errors.nombre}</p>}
       </div>
 
@@ -283,7 +287,7 @@ export function BookingForm({ rooms, initial }: { rooms: LiveRoom[]; initial?: s
 
       <div className="field">
         <label htmlFor={id("notas")}>Notas</label>
-        <textarea id={id("notas")} name="notas" rows={3} autoComplete="off" placeholder="Ej. llegamos de noche…" value={notas} onChange={(e) => setNotas(e.target.value)} />
+        <textarea id={id("notas")} name="notas" rows={3} maxLength={1000} autoComplete="off" placeholder="Ej. llegamos de noche…" value={notas} onChange={(e) => setNotas(e.target.value)} />
       </div>
 
       <button type="submit" className="btn btn-primary btn-lg form-submit" disabled={sending}>

@@ -21,7 +21,7 @@ export function Header() {
       <div className="wrap header-in">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
           <Image src="/img/isotipo.png" alt="" width={34} height={45} priority />
-          <span translate="no">Estancia Chimpá</span>
+          <span translate="no">Estancia Chimpa</span>
         </Link>
         <button type="button" className="menu-btn" aria-expanded={open} aria-controls="menu" aria-label={open ? "Cerrar menú" : "Abrir menú"} onClick={() => setOpen((v) => !v)}>
           {open ? <Close /> : <Menu />}

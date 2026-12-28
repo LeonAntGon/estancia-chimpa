@@ -1,14 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { LazyBookingForm } from "@/components/lazy-booking-form";
 import { Gallery } from "@/components/gallery";
 import { Picture } from "@/components/picture";
+import { RoomsGrid } from "@/components/rooms-grid";
 import { arcade, bathrooms, breakfast, fields, house, kitchen, kite, pool, quincho, winery } from "@/data/photos";
 import { rating, reviews } from "@/data/reviews";
 import { contactHref, site } from "@/data/site";
 import { getRooms } from "@/lib/rooms-server";
 
-export const revalidate = 60;
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const facts = [
   ["5 habitaciones", "De dos a cinco personas cada una"],
@@ -50,7 +52,7 @@ export default async function Home() {
           {arcade.map((p, i) => (
             <li key={p.src}>
               <div className="arch">
-                <Image src={p.src} alt={p.alt} fill loading={i > 0 && i < 4 ? "eager" : "lazy"} fetchPriority={i === 2 ? "high" : "auto"} quality={65} sizes="(min-width: 700px) 20vw, 33vw" />
+                <Image src={p.src} alt={p.alt} fill loading={i > 0 && i < 4 ? "eager" : "lazy"} fetchPriority={i === 2 ? "high" : "auto"} sizes="(min-width: 700px) 20vw, 33vw" />
               </div>
             </li>
           ))}
@@ -61,7 +63,7 @@ export default async function Home() {
         <div className="split">
           <div>
             <h2 id="casa">La casa de la galería blanca</h2>
-            <p>Chimpá es una casa de campo atendida por su propia dueña. Arcos blancos, techos altos, piso de ladrillo y, alrededor, viñas y cerros sin construcciones que corten la vista.</p>
+            <p>Chimpa es una casa de campo atendida por su propia dueña. Arcos blancos, techos altos, piso de ladrillo y, alrededor, viñas y cerros sin construcciones que corten la vista.</p>
             <p>De día se camina por la finca. De noche se ven las estrellas y, a lo lejos, las luces de Cafayate.</p>
           </div>
           <div className="cover">
@@ -78,17 +80,7 @@ export default async function Home() {
           <h2 id="hab-t">Habitaciones</h2>
           <p className="lead">Cada una tiene su nombre y su forma. Entrá para ver todas las fotos.</p>
         </div>
-        <ul className="rooms">
-          {rooms.map((r) => (
-            <li className="room" key={r.slug}>
-              <div className="arch">
-                <Picture src={r.photos[0].src} alt={r.photos[0].alt} sizes="(min-width: 860px) 390px, (min-width: 560px) 50vw, 100vw" />
-              </div>
-              <h3><Link href={`/habitaciones/${r.slug}`}>{r.name}</Link></h3>
-              <p>{r.type}<br />Hasta {r.capacity} personas</p>
-            </li>
-          ))}
-        </ul>
+        <RoomsGrid rooms={rooms} />
       </section>
 
       <section className="section adobe" aria-labelledby="des-t">
@@ -184,7 +176,7 @@ export default async function Home() {
               <a className="btn btn-primary" href={site.mapsHref} target="_blank" rel="noopener">Abrir en Google Maps</a>
             </div>
           </div>
-          <iframe className="map" title="Mapa de Estancia Chimpá" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=13&hl=es&output=embed`} />
+          <iframe className="map" title="Mapa de Estancia Chimpa" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=13&hl=es&output=embed`} />
         </div>
       </section>
 

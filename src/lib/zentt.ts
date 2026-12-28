@@ -3,6 +3,23 @@ import { addDays } from "./dates";
 const API_URL = (process.env.NEXT_PUBLIC_ZENTT_API_URL || "https://zentt-backend.onrender.com/api").replace(/\/+$/, "");
 const PUBLIC_SLUG = process.env.NEXT_PUBLIC_ZENTT_PUBLIC_SLUG || "estanciachimpa";
 
+export type ZenttCabana = {
+  slug: string;
+  nombre: string;
+  capacidad: number;
+  /** Número que el dueño configura en el panel de Zentt. */
+  telefono_whatsapp?: string | null;
+  imagenes: { id: number; imagen: string; es_portada: boolean }[];
+};
+
+/** Cabañas del negocio (GET /public/<negocio>/). Devuelve [] si la cuenta todavía no existe en Zentt. */
+export async function getCabanas(init?: RequestInit): Promise<ZenttCabana[]> {
+  const res = await fetch(`${API_URL}/public/${encodeURIComponent(PUBLIC_SLUG)}/`, { headers: { Accept: "application/json" }, ...init });
+  if (res.status === 404) return [];
+  if (!res.ok) throw new Error(`Zentt respondió ${res.status}`);
+  return ((await res.json()) as { cabanas?: ZenttCabana[] }).cabanas ?? [];
+}
+
 type FechaOcupada = { check_in: string; check_out: string };
 
 /**

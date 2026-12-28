@@ -10,11 +10,11 @@ const display = Alegreya({ variable: "--font-display", subsets: ["latin"], displ
 const italic = Alegreya({ variable: "--font-italic", subsets: ["latin"], style: "italic", display: "swap", preload: false });
 const body = Alegreya_Sans({ variable: "--font-body", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
 
-const title = "Estancia Chimpá | Casa de campo en Cafayate, Salta";
+const title = "Estancia Chimpa | Casa de campo en Cafayate, Salta";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: "%s | Estancia Chimpá" },
+  title: { default: title, template: "%s | Estancia Chimpa" },
   description: site.description,
   openGraph: { type: "website", locale: "es_AR", siteName: site.name, title, description: site.description },
   twitter: { card: "summary_large_image" },

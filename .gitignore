@@ -1,5 +1,8 @@
 node_modules
 .next
+out
+.wrangler
+public/img/w
 .env*
 !.env.example
 *.tsbuildinfo

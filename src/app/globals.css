@@ -164,6 +164,8 @@ blockquote.wine-quote { font-family: var(--font-italic), serif; font-style: ital
 .footer h2 { font-size: 2rem; margin-bottom: 8px; }
 .footer ul { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 16px; }
 .footer li a { display: inline-block; padding-block: 8px; }
+.footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-top: 40px; padding-top: 16px; border-top: 1px solid rgb(246 245 241 / .18); }
+.footer-lock { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 
 /* Formulario */
 .form { display: grid; gap: 18px; }
