@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { LazyBookingForm } from "@/components/lazy-booking-form";
 import { Gallery } from "@/components/gallery";
+import { Picture } from "@/components/picture";
 import { arcade, bathrooms, breakfast, fields, house, kitchen, kite, pool, quincho, winery } from "@/data/photos";
 import { rating, reviews } from "@/data/reviews";
 import { contactHref, site } from "@/data/site";
@@ -49,7 +50,7 @@ export default async function Home() {
           {arcade.map((p, i) => (
             <li key={p.src}>
               <div className="arch">
-                <Image src={p.src} alt={p.alt} fill loading="eager" fetchPriority={i === 2 ? "high" : "auto"} sizes="(min-width: 700px) 20vw, 33vw" />
+                <Image src={p.src} alt={p.alt} fill loading={i > 0 && i < 4 ? "eager" : "lazy"} fetchPriority={i === 2 ? "high" : "auto"} quality={65} sizes="(min-width: 700px) 20vw, 33vw" />
               </div>
             </li>
           ))}
@@ -64,7 +65,7 @@ export default async function Home() {
             <p>De día se camina por la finca. De noche se ven las estrellas y, a lo lejos, las luces de Cafayate.</p>
           </div>
           <div className="cover">
-            <Image src={house.src} alt={house.alt} fill sizes="(min-width: 860px) 50vw, 100vw" />
+            <Picture src={house.src} alt={house.alt} sizes="(min-width: 860px) 50vw, 100vw" />
           </div>
         </div>
         <ul className="facts">
@@ -81,7 +82,7 @@ export default async function Home() {
           {rooms.map((r) => (
             <li className="room" key={r.slug}>
               <div className="arch">
-                <Image src={r.photos[0].src} alt={r.photos[0].alt} fill sizes="(min-width: 860px) 390px, (min-width: 560px) 50vw, 100vw" />
+                <Picture src={r.photos[0].src} alt={r.photos[0].alt} sizes="(min-width: 860px) 390px, (min-width: 560px) 50vw, 100vw" />
               </div>
               <h3><Link href={`/habitaciones/${r.slug}`}>{r.name}</Link></h3>
               <p>{r.type}<br />Hasta {r.capacity} personas</p>
@@ -109,19 +110,19 @@ export default async function Home() {
 
         <ul className="amenities" style={{ marginTop: 64 }}>
           <li>
-            <div className="cover"><Image src={pool.src} alt={pool.alt} fill sizes="(min-width: 700px) 50vw, 100vw" /></div>
+            <div className="cover"><Picture src={pool.src} alt={pool.alt} sizes="(min-width: 700px) 50vw, 100vw" /></div>
             <h3>Pileta</h3>
             <p>Con reposeras, sombra de árboles y vista a los cerros.</p>
           </li>
           <li>
-            <div className="cover"><Image src={quincho.src} alt={quincho.alt} fill sizes="(min-width: 700px) 50vw, 100vw" /></div>
+            <div className="cover"><Picture src={quincho.src} alt={quincho.alt} sizes="(min-width: 700px) 50vw, 100vw" /></div>
             <h3>Quincho</h3>
             <p>Espacio común con hogar para cocinar y compartir.</p>
           </li>
         </ul>
 
         <div className="kite">
-          <div className="cover"><Image src={kite.src} alt={kite.alt} fill sizes="200px" /></div>
+          <div className="cover"><Picture src={kite.src} alt={kite.alt} sizes="200px" /></div>
           <div>
             <h3>Un vecino: el elanio común</h3>
             <p><i lang="la">Elanus leucurus</i> es una pequeña rapaz gris y blanca de vuelo suave. Vigila el terreno en busca de roedores e insectos y ayuda al equilibrio de estos campos.</p>
@@ -192,7 +193,7 @@ export default async function Home() {
           <div>
             <h2 id="reserva-t">Consultá disponibilidad</h2>
             <p className="lead">Elegí habitación y fechas. La consulta llega directo a la estancia.</p>
-            <div className="cover"><Image src={bathrooms[0].src} alt={bathrooms[0].alt} fill sizes="(min-width: 900px) 40vw, 1px" /></div>
+            <div className="cover"><Picture src={bathrooms[0].src} alt={bathrooms[0].alt} sizes="(min-width: 900px) 40vw, 1px" /></div>
           </div>
           <div className="panel"><LazyBookingForm rooms={rooms} /></div>
         </div>

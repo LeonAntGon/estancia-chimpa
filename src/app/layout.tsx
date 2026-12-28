@@ -5,8 +5,10 @@ import { Header } from "@/components/header";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const display = Alegreya({ variable: "--font-display", subsets: ["latin"], style: ["normal", "italic"], display: "swap" });
-const body = Alegreya_Sans({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "700"], display: "swap" });
+const display = Alegreya({ variable: "--font-display", subsets: ["latin"], display: "swap" });
+// La cursiva solo se usa en la cita de la bodega: no se precarga.
+const italic = Alegreya({ variable: "--font-italic", subsets: ["latin"], style: "italic", display: "swap", preload: false });
+const body = Alegreya_Sans({ variable: "--font-body", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
 
 const title = "Estancia Chimpá | Casa de campo en Cafayate, Salta";
 
@@ -22,7 +24,7 @@ export const viewport: Viewport = { themeColor: "#f6f5f1" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-AR" className={`${display.variable} ${body.variable}`}>
+    <html lang="es-AR" className={`${display.variable} ${italic.variable} ${body.variable}`}>
       <body>
         {/* Arco en punta de la galería, usado para recortar fotos. */}
         <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
