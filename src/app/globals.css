@@ -240,3 +240,63 @@ blockquote.wine-quote { font-family: var(--font-italic), serif; font-style: ital
 }
 
 .form-slot { min-height: 900px; }
+
+/* Escritorio: escala más compacta, para que cada bloque entre en la pantalla de una notebook. */
+@media (min-width: 1041px) {
+  html { scroll-padding-top: 76px; }
+  body { font-size: 1rem; }
+  h1 { font-size: 2.875rem; }
+  h2 { font-size: 2.125rem; }
+  h3 { font-size: 1.25rem; }
+  .wrap { width: min(1000px, 100% - 64px); }
+  .section { padding-block: 80px; }
+  .lead, .room-head p { font-size: 1.0625rem; }
+  .btn { min-height: 42px; padding: 8px 22px; font-size: .9375rem; }
+  .btn-lg { min-height: 46px; font-size: 1rem; }
+
+  .header-in { min-height: 62px; }
+  .brand { font-size: 1.2rem; }
+  .brand img { width: 28px; height: auto; }
+  .nav { gap: 24px; font-size: .9375rem; }
+
+  .hero { padding-top: 40px; }
+  .hero .lead { margin-top: 14px; }
+  .actions { margin-top: 22px; }
+  .arcade { margin-top: 36px; gap: 16px; padding-bottom: 16px; border-bottom-width: 8px; }
+  .arcade li { aspect-ratio: 10 / 16; }
+
+  .split { gap: 56px; }
+  .split h2 { margin-bottom: 18px; }
+  .facts { margin-top: 48px; grid-template-columns: repeat(5, 1fr); }
+  .facts li { padding: 18px 18px 0 0; }
+  .facts strong { font-size: 1.125rem; }
+  .facts span { font-size: .9375rem; }
+
+  .rooms { gap: 40px 32px; margin-top: 36px; }
+  .room .arch, .room:nth-child(n+4) .arch { width: min(100%, 270px); margin-inline: auto; aspect-ratio: 4 / 5; }
+  .room h3 { margin-top: 14px; font-size: 1.375rem; }
+
+  .gallery { margin-block: 28px 18px; }
+  .gallery li { aspect-ratio: 1; }
+  .gallery-wide li { aspect-ratio: 3 / 2; }
+  .amenities .cover { aspect-ratio: 3 / 2; }
+  .kite { grid-template-columns: 150px minmax(0, 1fr); margin-top: 48px; max-width: 680px; }
+  blockquote.wine-quote { font-size: 1.5rem; }
+  .brea { margin-top: 64px; padding-top: 48px; }
+  .score strong { font-size: 3rem; }
+  .reviews p { font-size: .9375rem; }
+
+  .booking { gap: 56px; }
+  .panel { padding: 28px; border-top-width: 8px; }
+  .form { gap: 14px; }
+  .chip span { min-height: 40px; padding: 6px 16px; }
+  .field input:not([type=checkbox]), .field select, .field .PhoneInputCountry { min-height: 44px; padding-block: 8px; }
+  .counter { padding-block: 6px; }
+  .counter-c button, .cal-nav { width: 38px; height: 38px; }
+  .cal-day button { max-width: 40px; min-height: 36px; }
+
+  .footer { padding-block: 44px 28px; }
+  .footer-in > img { width: 120px; height: auto; }
+  .footer h2 { font-size: 1.625rem; }
+  .footer-end { margin-top: 28px; }
+}

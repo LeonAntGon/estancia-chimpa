@@ -1,9 +1,10 @@
 const whatsapp = "5493874123990";
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// Dirección provisoria en Cloudflare: cambiarla (o definir NEXT_PUBLIC_SITE_URL) al pasar al dominio propio.
+const url = "https://estancia-chimpa.leotuc.workers.dev";
 
 export const site = {
   name: "Estancia Chimpa",
-  url: process.env.NEXT_PUBLIC_SITE_URL || (host ? `https://${host}` : "http://localhost:3000"),
+  url: process.env.NEXT_PUBLIC_SITE_URL || url,
   description:
     "Casa de campo a 14 km de Cafayate, Salta. Cinco habitaciones con desayuno casero, pileta, quincho, animales y bodega familiar entre viñas.",
   address: "Ruta Nacional 68, km 9,5, Cafayate, Salta",
