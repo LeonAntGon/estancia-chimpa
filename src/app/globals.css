@@ -304,3 +304,14 @@ blockquote.wine-quote { font-family: var(--font-italic), serif; font-style: ital
   .footer h2 { font-size: 1.625rem; }
   .footer-end { margin-top: 28px; }
 }
+
+/* La portada entra completa bajo el menú: los arcos toman el alto que queda libre. */
+@media (min-width: 701px) and (orientation: landscape) {
+  .hero { --menu: 77px; display: flex; flex-direction: column; min-height: clamp(440px, 100svh - var(--menu), 660px); padding-top: clamp(16px, 5svh, 40px); }
+  .hero h1 { font-size: clamp(2.125rem, 6.6svh, 2.875rem); }
+  .hero .lead { margin-top: clamp(8px, 1.8svh, 14px); }
+  .hero .actions { margin-top: clamp(12px, 2.8svh, 22px); }
+  .arcade { flex: 1 1 200px; margin-top: clamp(16px, 4svh, 36px); }
+  .arcade li { aspect-ratio: auto; }
+}
+@media (min-width: 1041px) and (orientation: landscape) { .hero { --menu: 63px; } }

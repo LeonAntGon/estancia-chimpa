@@ -9,5 +9,3 @@
 - **Logo.** El archivo es de 150 px: se amplió y se le quitó el fondo. No se vectorizó porque el texto fino se deforma.
   Pedir el original (AI, SVG o PNG grande).
 - **Precios en Zentt.** Las habitaciones se dan de alta en $0 ("a consultar"); se cargan desde el panel. La web no muestra precios.
-- **Dominio propio.** Al definirlo: `NEXT_PUBLIC_SITE_URL` en Cloudflare, `CORS_ALLOWED_ORIGINS` en Render y `EXTERNAL_SITES`
-  en `saas/web/frontend/lib/publicSite.ts` (para que el panel enlace a esta web).

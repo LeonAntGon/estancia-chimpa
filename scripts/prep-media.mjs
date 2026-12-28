@@ -66,5 +66,4 @@ const square = (size) =>
     .then((b) => sharp(b).resize(size, size));
 await (await square(256)).toFile("src/app/icon.png");
 await (await square(180)).toFile("src/app/apple-icon.png");
-await sharp(path.join(out, "maps-1.webp")).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 84 }).toFile("src/app/opengraph-image.jpg");
 console.log(Object.keys(sizes).length, "fotos");

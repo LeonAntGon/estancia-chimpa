@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { LazyBookingForm } from "@/components/lazy-booking-form";
 import { Gallery } from "@/components/gallery";
@@ -9,6 +9,9 @@ import { arcade, bathrooms, breakfast, fields, house, kitchen, kite, pool, quinc
 import { rating, reviews } from "@/data/reviews";
 import { contactHref, site } from "@/data/site";
 import { getRooms } from "@/lib/rooms-server";
+
+// Las fotos son 3:4 y se recortan a lo ancho: el ancho que hace falta es 3/4 del alto del arco, no el del arco.
+const arcadeSizes = "(min-width: 1041px) 270px, (min-width: 701px) 28vw, 48vw";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -49,13 +52,19 @@ export default async function Home() {
           <Link className="btn btn-line btn-lg" href="#habitaciones">Ver las habitaciones</Link>
         </div>
         <ul className="arcade">
-          {arcade.map((p, i) => (
-            <li key={p.src}>
-              <div className="arch">
-                <Image src={p.src} alt={p.alt} fill loading={i > 0 && i < 4 ? "eager" : "lazy"} fetchPriority={i === 2 ? "high" : "auto"} sizes="(min-width: 700px) 20vw, 33vw" />
-              </div>
-            </li>
-          ))}
+          {arcade.map((p, i) => {
+            // Las de los extremos no se ven en el celular: ahí no se descargan; en el resto se precargan aparte.
+            const edge = i === 0 || i === 4;
+            const { props } = getImageProps({ src: p.src, alt: p.alt, fill: true, sizes: arcadeSizes });
+            return (
+              <li key={p.src}>
+                {edge && <link rel="preload" as="image" media="(min-width: 701px)" imageSrcSet={props.srcSet} imageSizes={arcadeSizes} fetchPriority="high" />}
+                <div className="arch">
+                  <Image src={p.src} alt={p.alt} fill loading={edge ? "lazy" : "eager"} fetchPriority="high" sizes={arcadeSizes} />
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </section>
 

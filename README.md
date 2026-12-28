@@ -13,6 +13,7 @@ npm run build && npm run preview   # como en Cloudflare: http://localhost:8787
 - **Textos y datos:** `src/data/` (`site.ts` contacto, `rooms.ts` habitaciones, `reviews.ts` reseñas, `photos.ts` galerías).
 - **Fotos y logo:** `node scripts/prep-media.mjs "../estancia chimpa material"` los regenera desde las carpetas del cliente.
   Los tamaños para cada pantalla (`public/img/w`, no se suben a git) los crea `scripts/build-images.mjs` antes de cada build.
+- **Imagen para compartir:** se diseña en `scripts/og.html` y `node scripts/build-og.mjs` la guarda (usa Chrome).
 - **Variables:** ver `.env.example`.
 - **Pendientes del cliente:** `PENDIENTES.md`.
 - **Skills de frontend usadas:** `.claude/skills/` (React de Vercel y web-quality de Addy Osmani).
@@ -27,13 +28,12 @@ Una sola vez, en el panel de Cloudflare: **Workers & Pages → Create → Import
 | Production branch | `main` |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
-| Build variable | Ninguna por ahora. Con dominio propio: `NEXT_PUBLIC_SITE_URL`, sin barra al final |
+| Build variable | Ninguna |
 
-Hoy está en https://estancia-chimpa.leotuc.workers.dev (valor por defecto en `src/data/site.ts`).
+Dominio: https://estanciachimpa.com (en `src/data/site.ts`).
 
-Desde ahí cada `git push` a `main` publica solo. La URL se graba al compilar: si cambia (por ejemplo, al pasar a dominio
-propio) hay que actualizar la variable y volver a desplegar. Sin panel: `npx wrangler login` y `npm run deploy`, con la
-variable en `.env.local`.
+Desde ahí cada `git push` a `main` publica solo. La URL se graba al compilar: si cambia, hay que
+actualizar `site.ts` y volver a desplegar. Sin panel: `npx wrangler login` y `npm run deploy`.
 
 ## Cómo se acopla a Zentt
 

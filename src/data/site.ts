@@ -1,6 +1,5 @@
 const whatsapp = "5493874123990";
-// Dirección provisoria en Cloudflare: cambiarla (o definir NEXT_PUBLIC_SITE_URL) al pasar al dominio propio.
-const url = "https://estancia-chimpa.leotuc.workers.dev";
+const url = "https://estanciachimpa.com";
 
 export const site = {
   name: "Estancia Chimpa",
