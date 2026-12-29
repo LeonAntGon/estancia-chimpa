@@ -12,14 +12,34 @@ const sizes = {};
 const slug = (s) =>
   s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\.[a-z]+$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const folders = (await readdir(src, { withFileTypes: true })).filter((d) => d.isDirectory() && /^(\d\d_|imagenes)/.test(d.name));
+// Fotos que mandó el cliente en diciembre de 2026: número de archivo → nombre en la web.
+// Las que repiten el nombre de otra foto la reemplazan: son la misma habitación en mejor calidad.
+// Faltan la 7, la 23 y la 24 porque son idénticas a 07-las-canitas-01, 11-entorno-01 y 04-estancia-chimpa-07.
+const NEW_FOLDER = "nuevas imagenes agregadas";
+const newNames = {
+  1: "01-desayuno-11", 2: "casa-sala", 3: "09-la-esperanza-01", 4: "casa-estar", 5: "quincho-hogar", 6: "06-la-cortada-04",
+  8: "10-el-martillo-01", 9: "10-el-martillo-02", 10: "08-los-frutales-05", 11: "campo-caballo-oscuro", 12: "casa-arcoiris",
+  13: "campo-llama", 14: "campo-vinas-cerros", 15: "campo-cabras", 16: "01-desayuno-12", 17: "campo-potrillo",
+  18: "campo-ojo-caballo", 19: "casa-galeria-cardon", 20: "campo-siluetas", 21: "quincho-asador", 22: "campo-vinas-rayos",
+  25: "campo-camino-alamos", 26: "vinos-tierra-colorada",
+};
+// Fotos viejas de baja resolución (o con texto encima) que ya tienen una mejor.
+const retired = new Set([
+  "04-estancia-chimpa-10", "11-entorno-10", "maps-2", "maps-cielo-wow", "maps-llama-en-el-complejo", "maps-el-complejo-atardecer-o-amanecer",
+]);
+
+const folders = (await readdir(src, { withFileTypes: true })).filter((d) => d.isDirectory() && /^(\d\d_|imagenes|nuevas)/.test(d.name));
 for (const { name: folder } of folders) {
   for (const file of await readdir(path.join(src, folder))) {
     if (!/\.(jpe?g|png|webp)$/i.test(file)) continue;
     // La cabalgata muestra personas reconocibles: no se publica.
     if (folder.startsWith("imagenes") && file === "caballos.jpg") continue;
-    const name = folder.startsWith("imagenes") ? `maps-${slug(file)}` : slug(file.replace(/^\d\d_/, `${folder.slice(0, 2)}-`));
-    const info = await sharp(path.join(src, folder, file))
+    const name = folder === NEW_FOLDER ? newNames[path.parse(file).name]
+      : folder.startsWith("imagenes") ? `maps-${slug(file)}` : slug(file.replace(/^\d\d_/, `${folder.slice(0, 2)}-`));
+    if (!name || retired.has(name)) continue;
+    // A las botellas se les recorta el margen blanco.
+    const input = name.startsWith("vinos") ? await sharp(path.join(src, folder, file)).trim().toBuffer() : path.join(src, folder, file);
+    const info = await sharp(input)
       .rotate()
       .resize({ width: 1800, height: 1800, fit: "inside", withoutEnlargement: true })
       .webp({ quality: 82 })

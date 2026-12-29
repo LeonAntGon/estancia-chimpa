@@ -5,7 +5,7 @@ import { LazyBookingForm } from "@/components/lazy-booking-form";
 import { Gallery } from "@/components/gallery";
 import { Picture } from "@/components/picture";
 import { RoomsGrid } from "@/components/rooms-grid";
-import { arcade, bathrooms, breakfast, fields, house, kitchen, kite, pool, quincho, winery } from "@/data/photos";
+import { arcade, bathroom, breakfast, commons, fields, house, kitchen, kite, pool, quincho, winery, wines } from "@/data/photos";
 import { rating, reviews } from "@/data/reviews";
 import { contactHref, site } from "@/data/site";
 import { getRooms } from "@/lib/rooms-server";
@@ -19,7 +19,7 @@ const facts = [
   ["5 habitaciones", "De dos a cinco personas cada una"],
   ["Desayuno casero", "Panes, dulces y jugo en el comedor"],
   ["Pileta y quincho", "Con hogar y mesa larga para compartir"],
-  ["Caballos y llamas", "También vacas y perros en el campo"],
+  ["Caballos y llamas", "También vacas, cabras y perros en el campo"],
   ["Bodega familiar", "Tierra Colorada, a 4 km dentro de la finca"],
 ];
 
@@ -75,10 +75,11 @@ export default async function Home() {
             <p>Chimpa es una casa de campo atendida por su propia dueña. Arcos blancos, techos altos, piso de ladrillo y, alrededor, viñas y cerros sin construcciones que corten la vista.</p>
             <p>De día se camina por la finca. De noche se ven las estrellas y, a lo lejos, las luces de Cafayate.</p>
           </div>
-          <div className="cover">
+          <div className="cover cover-house">
             <Picture src={house.src} alt={house.alt} sizes="(min-width: 860px) 50vw, 100vw" />
           </div>
         </div>
+        <Gallery photos={commons} className="gallery-feature gallery-commons" label="Fotos de los espacios comunes" />
         <ul className="facts">
           {facts.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}
         </ul>
@@ -142,6 +143,14 @@ export default async function Home() {
           </div>
           <Gallery photos={winery} limit={6} className="gallery-wide" label="Fotos de la bodega" />
 
+          <div className="wines">
+            <Image src={wines.src} alt={wines.alt} width={wines.w} height={wines.h} sizes="(min-width: 761px) 480px, 80vw" />
+            <div>
+              <h3>Los vinos de la casa</h3>
+              <p>Desvarío, en varias etiquetas, y Jorge Nanni, un corte de tannat y malbec.</p>
+            </div>
+          </div>
+
           <div className="brea">
             <div className="head">
               <h2>Brea Cocina</h2>
@@ -194,7 +203,7 @@ export default async function Home() {
           <div>
             <h2 id="reserva-t">Consultá disponibilidad</h2>
             <p className="lead">Elegí habitación y fechas. La consulta llega directo a la estancia.</p>
-            <div className="cover"><Picture src={bathrooms[0].src} alt={bathrooms[0].alt} sizes="(min-width: 900px) 40vw, 1px" /></div>
+            <div className="cover"><Picture src={bathroom.src} alt={bathroom.alt} sizes="(min-width: 900px) 40vw, 1px" /></div>
           </div>
           <div className="panel"><LazyBookingForm rooms={rooms} /></div>
         </div>
