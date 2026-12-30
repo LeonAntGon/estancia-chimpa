@@ -10,6 +10,10 @@ const display = Alegreya({ variable: "--font-display", subsets: ["latin"], displ
 const italic = Alegreya({ variable: "--font-italic", subsets: ["latin"], style: "italic", display: "swap", preload: false });
 const body = Alegreya_Sans({ variable: "--font-body", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
 
+// Google Tag Manager; el contenedor ya incluye Google Analytics. En desarrollo no se carga, para no contar visitas propias.
+const gtmId = "GTM-MS35GDPC";
+const gtmInit = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());";
+
 const title = "Estancia Chimpa | Casa de campo en Cafayate, Salta";
 
 export const metadata: Metadata = {
@@ -25,6 +29,12 @@ export const viewport: Viewport = { themeColor: "#f6f5f1" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-AR" className={`${display.variable} ${italic.variable} ${body.variable}`}>
+      {process.env.NODE_ENV === "production" && (
+        <head>
+          <script async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`} />
+          <script dangerouslySetInnerHTML={{ __html: gtmInit }} />
+        </head>
+      )}
       <body>
         {/* Arco en punta de la galería, usado para recortar fotos. */}
         <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
